@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aura Lash & Brow Studio | Luxury Beauty in Miami</title>
+  <meta name="description" content="Especialistas en extensiones de pestañas, diseño de cejas y laminado en Miami, FL. Resultados naturales de alta gama. Reservá por Booksy o WhatsApp." />
+  
+  <!-- Google Fonts: Caudex, Cormorant Garamond, Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caudex:ital,wght@0,400;0,700;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="font-caudex">
+
+  <!-- Top Notification Bar -->
+  <aside class="announcement-bar">
+    <div class="header-fluid-container announcement-inner">
+      <span class="badge-pill" data-i18n="top_badge">✨ NEW CLIENT SPECIAL</span>
+      <p data-i18n="top_text">Obtené <strong>15% OFF</strong> en tu primer Set Completo de Pestañas o Brow Deluxe • <span class="loc-text">📍 Miami, FL</span></p>
+      <a href="#services" class="announcement-link" data-i18n="top_cta">Ver Servicios &rarr;</a>
+    </div>
+  </aside>
+
+  <!-- Main Navigation -->
+  <header class="main-header" id="header">
+    <div class="header-fluid-container header-container">
+      
+      <!-- Brand Logo -->
+      <a href="#" class="logo">
+        <span class="logo-title">AURA</span>
+        <span class="logo-sub">LASH & BROW STUDIO</span>
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <nav class="nav-desktop">
+        <ul class="nav-list">
+          <li><a href="#services" class="nav-link" data-i18n="nav_services">Servicios</a></li>
+          <li><a href="#lashes" class="nav-link" data-i18n="nav_lashes">Pestañas</a></li>
+          <li><a href="#brows" class="nav-link" data-i18n="nav_brows">Cejas</a></li>
+          <li><a href="#combos" class="nav-link" data-i18n="nav_combos">Combos VIP</a></li>
+          <li><a href="#results" class="nav-link" data-i18n="nav_gallery">Antes & Después</a></li>
+          <li><a href="#reviews" class="nav-link" data-i18n="nav_reviews">Opiniones</a></li>
+          <li><a href="#location" class="nav-link" data-i18n="nav_location">Ubicación</a></li>
+        </ul>
+      </nav>
+
+      <!-- Header Controls & Actions -->
+      <div class="header-actions">
+        <!-- Font Preset Switcher (Desktop) -->
+        <div class="font-switch-wrapper nav-font-switch" title="Cambiar tipografía de títulos">
+          <button class="font-btn active" id="fontCaudexBtn" onclick="setFontHeading('caudex')">Caudex</button>
+          <button class="font-btn" id="fontGaramondBtn" onclick="setFontHeading('garamond')">Garamond</button>
+        </div>
+
+        <!-- Language Switcher -->
+        <button class="lang-toggle" id="langToggle" aria-label="Cambiar idioma">
+          <span class="lang-opt active" data-lang-val="es">ES</span>
+          <span class="lang-divider">/</span>
+          <span class="lang-opt" data-lang-val="en">EN</span>
+        </button>
+
+        <!-- Booking CTA Button (Desktop) -->
+        <button class="btn btn-primary btn-sm nav-cta-btn" onclick="openBookingModal('General Booking')">
+          <i data-lucide="calendar" class="icon-sm"></i>
+          <span data-i18n="btn_book_now">Agendar Cita</span>
+        </button>
+
+        <!-- Mobile Hamburger Toggle -->
+        <button class="mobile-hamburger-btn" id="mobileMenuOpenBtn" aria-label="Abrir menú de navegación">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Floating Font Selector (Bottom Left for Scarlett / Mobile testing) -->
+  <div class="floating-font-switcher" id="floatingFontSwitcher">
+    <div class="font-switcher-pill">
+      <span class="font-switcher-label"><i data-lucide="type"></i> Fuente:</span>
+      <button class="font-pill-btn active" id="floatFontCaudexBtn" onclick="setFontHeading('caudex')">Caudex</button>
+      <button class="font-pill-btn" id="floatFontGaramondBtn" onclick="setFontHeading('garamond')">Garamond</button>
+    </div>
+  </div>
+
+  <!-- Mobile Offcanvas Drawer -->
+  <div class="mobile-drawer-overlay" id="mobileDrawerOverlay">
+    <div class="mobile-drawer" id="mobileDrawer">
+      
+      <!-- Drawer Header -->
+      <div class="drawer-header">
+        <div class="logo">
+          <span class="logo-title">AURA</span>
+          <span class="logo-sub">LASH & BROW STUDIO</span>
+        </div>
+        <button class="drawer-close-btn" id="mobileMenuCloseBtn" aria-label="Cerrar menú">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <!-- Drawer Body Navigation -->
+      <div class="drawer-body">
+        <ul class="mobile-nav-list">
+          <li><a href="#services" class="mobile-nav-link" data-i18n="nav_services">Servicios & Precios</a></li>
+          <li><a href="#lashes" class="mobile-nav-link" data-i18n="nav_lashes">Extensiones de Pestañas</a></li>
+          <li><a href="#brows" class="mobile-nav-link" data-i18n="nav_brows">Diseño de Cejas</a></li>
+          <li><a href="#combos" class="mobile-nav-link" data-i18n="nav_combos">Combos VIP</a></li>
+          <li><a href="#results" class="mobile-nav-link" data-i18n="nav_gallery">Antes & Después</a></li>
+          <li><a href="#reviews" class="mobile-nav-link" data-i18n="nav_reviews">Opiniones de Clientas</a></li>
+          <li><a href="#faq" class="mobile-nav-link" data-i18n="nav_faq">Preguntas Frecuentes</a></li>
+          <li><a href="#location" class="mobile-nav-link" data-i18n="nav_location">Ubicación & Contacto</a></li>
+        </ul>
+      </div>
+
+      <!-- Drawer Footer (Controls & CTA) -->
+      <div class="drawer-footer">
+        <div class="drawer-toggles-row">
+          <div class="drawer-control-box">
+            <span class="control-label">Idioma:</span>
+            <button class="lang-toggle" onclick="toggleLanguageManual()">
+              <span class="lang-opt active" id="drawerLangEs">ES</span>
+              <span class="lang-divider">/</span>
+              <span class="lang-opt" id="drawerLangEn">EN</span>
+            </button>
+          </div>
+        </div>
+
+        <button class="btn btn-primary btn-full btn-lg" onclick="closeMobileDrawer(); openBookingModal('General Booking');">
+          <i data-lucide="calendar"></i>
+          <span data-i18n="btn_book_now">Agendar mi Cita</span>
+        </button>
+
+        <p class="drawer-address-sub">📍 Coral Way, Miami FL • Booksy & WhatsApp</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <i data-lucide="sparkles" class="icon-gold"></i>
+          <span data-i18n="hero_pill">ESTUDIO BOUTIQUE EN MIAMI</span>
+        </div>
+        <h1 class="hero-title" data-i18n="hero_title">
+          Miradas limpias, elegantes y diseñadas para tu rostro.
+        </h1>
+        <p class="hero-subtitle" data-i18n="hero_subtitle">
+          Especialistas en extensiones de pestañas personalizadas (Clásicas, Híbridas, Volumen) y diseño integral de cejas (Laminado, Tinte y Depilación). Resultados naturales que elevan tu confianza.
+        </p>
+
+        <div class="hero-cta-group">
+          <button class="btn btn-primary btn-lg" onclick="openBookingModal('General Booking')">
+            <i data-lucide="calendar-check"></i>
+            <span data-i18n="hero_btn_primary">Agendar mi Cita</span>
+          </button>
+          <a href="#services" class="btn btn-secondary btn-lg">
+            <span data-i18n="hero_btn_secondary">Explorar Catálogo</span>
+            <i data-lucide="arrow-down-right"></i>
+          </a>
+        </div>
+
+        <!-- Social Proof Stats -->
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-rating">
+              <div class="stars">
+                <i data-lucide="star" class="star-fill"></i>
+                <i data-lucide="star" class="star-fill"></i>
+                <i data-lucide="star" class="star-fill"></i>
+                <i data-lucide="star" class="star-fill"></i>
+                <i data-lucide="star" class="star-fill"></i>
+              </div>
+              <span class="rating-num">4.9/5</span>
+            </div>
+            <p class="stat-label" data-i18n="stat_reviews">+450 clientas felices en Booksy</p>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-big">100%</span>
+            <p class="stat-label" data-i18n="stat_custom">Técnicas personalizadas</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-card-img-wrapper">
+          <img src="images/hero.jpg" alt="Aura Lash and Brow Artistry Miami" class="hero-img-main" />
+          
+          <!-- Floating card 1 -->
+          <div class="floating-badge badge-top">
+            <div class="floating-icon">
+              <i data-lucide="check-circle-2"></i>
+            </div>
+            <div>
+              <p class="badge-title" data-i18n="floating_retention">Retención Garantizada</p>
+              <p class="badge-sub" data-i18n="floating_retention_sub">Hasta 4-6 semanas de duración</p>
+            </div>
+          </div>
+
+          <!-- Floating card 2 -->
+          <div class="floating-badge badge-bottom">
+            <div class="artist-avatar">
+              <img src="images/hero.jpg" alt="Master Lash Artist" />
+            </div>
+            <div>
+              <p class="badge-title" data-i18n="floating_artist">Master Certified Artist</p>
+              <p class="badge-sub">Licensed & Insured en Florida</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Category Bar -->
+  <section class="categories-bar">
+    <div class="container">
+      <div class="category-cards-grid">
+        <a href="#lashes" class="category-card">
+          <div class="cat-icon-box"><i data-lucide="eye"></i></div>
+          <div class="cat-info">
+            <h3 data-i18n="cat_lashes_title">Sets de Pestañas</h3>
+            <p data-i18n="cat_lashes_sub">Clásicas, Híbridas, Volumen & Mega</p>
+          </div>
+          <span class="cat-arrow">&rarr;</span>
+        </a>
+
+        <a href="#brows" class="category-card">
+          <div class="cat-icon-box"><i data-lucide="wand-2"></i></div>
+          <div class="cat-info">
+            <h3 data-i18n="cat_brows_title">Diseño de Cejas</h3>
+            <p data-i18n="cat_brows_sub">Laminado, Tinte Híbrido & Perfilado</p>
+          </div>
+          <span class="cat-arrow">&rarr;</span>
+        </a>
+
+        <a href="#combos" class="category-card">
+          <div class="cat-icon-box"><i data-lucide="gift"></i></div>
+          <div class="cat-info">
+            <h3 data-i18n="cat_combos_title">Combos VIP</h3>
+            <p data-i18n="cat_combos_sub">Ahorrá combinando Pestañas + Cejas</p>
+          </div>
+          <span class="cat-arrow">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Services & Catalog Section -->
+  <section class="services-section" id="services">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-tag" data-i18n="services_tag">MENU & TARIFAS</span>
+        <h2 class="section-title" data-i18n="services_title">Nuestros Servicios Exclusivos</h2>
+        <p class="section-desc" data-i18n="services_desc">
+          Elegí tu tratamiento ideal. Hacé clic en "Agendar Cita" para reservar directamente en Booksy o escribirnos por WhatsApp con el servicio ya seleccionado.
+        </p>
+
+        <!-- Category Filter Tabs -->
+        <div class="filter-tabs" id="serviceFilter">
+          <button class="filter-btn active" data-filter="all" data-i18n="filter_all">Todos</button>
+          <button class="filter-btn" data-filter="lashes" data-i18n="filter_lashes">Pestañas</button>
+          <button class="filter-btn" data-filter="brows" data-i18n="filter_brows">Cejas</button>
+          <button class="filter-btn" data-filter="combos" data-i18n="filter_combos">Combos & Specials</button>
+          <button class="filter-btn" data-filter="products" data-i18n="filter_products">Productos Aftercare</button>
+        </div>
+      </div>
+
+      <!-- Services Grid -->
+      <div class="services-grid" id="servicesGrid">
+
+        <!-- LASH 1: Classic Set -->
+        <div class="service-card" data-category="lashes" id="lashes">
+          <div class="service-img-wrap">
+            <img src="images/service_classic.jpg" alt="Classic Lashes" class="service-img" />
+            <span class="service-badge" data-i18n="badge_natural">Efecto Natural</span>
+          </div>
+          <div class="service-body">
+            <div class="service-meta">
+              <span class="service-duration"><i data-lucide="clock"></i> 90 min</span>
+              <span class="service-price">$110</span>
+            </div>
+            <h3 class="service-name" data-i18n="srv_classic_name">Set Clásico (Classic 1:1)</h3>
+            <p class="service-text" data-i18n="srv_classic_desc">
+              Una extensión aplicada sobre cada pestaña natural. Ideal si buscás un look sutil, como rímel perfecto y ordenado de diario.
+            </p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> <span data-i18n="feat_classic_1">Grosor y curvatura personalizada</span></li>
+              <li><i data-lucide="check"></i> <span data-i18n="feat_classic_2">Incluye cepillo & sellador inicial</span></li>
+            </ul>
+            <div class="service-actions">
+              <button class="btn btn-outline-dark btn-full" onclick="openBookingModal('Set Clásico (Classic 1:1)', 110)">
+                <i data-lucide="calendar"></i>
+                <span data-i18n="btn_book_service">Agendar Servicio</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- LASH 2: Hybrid Set (Popular) -->
+        <div class="service-card featured" data-category="lashes">
+          <div class="ribbon-popular" data-i18n="ribbon_popular">MÁS POPULAR</div>
+          <div class="service-img-wrap">
+            <img src="images/after_lashes.jpg" alt="Hybrid Lashes" class="service-img" />
+            <span class="service-badge highlight" data-i18n="badge_texture">Textura & Volumen</span>
+          </div>
+          <div class="service-body">
+            <div class="service-meta">
+              <span class="service-duration"><i data-lucide="clock"></i> 105 min</span>
+              <span class="service-price">$135</span>
+            </div>
+            <h3 class="service-name" data-i18n="srv_hybrid_name">Set Híbrido (Hybrid Glam)</h3>
+            <p class="service-text" data-i18n="srv_hybrid_desc">
+              La combinación perfecta entre técnica clásica y abanicos de volumen. Aporta densidad con acabado esponjoso y texturizado.
+            </p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> <span data-i18n="feat_hybrid_1">Efecto wispy / textura multidimensional</span></li>
+              <li><i data-lucide="check"></i> <span data-i18n="feat_hybrid_2">Mapeo según la forma de tus ojos</span></li>
+            </ul>
+            <div class="service-actions">
+              <button class="btn btn-primary btn-full" onclick="openBookingModal('Set Híbrido (Hybrid Glam)', 135)">
+                <i data-lucide="calendar"></i>
+                <span data-i18n="btn_book_service">Agendar Servicio</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- LASH 3: Russian Volume -->
+        <div class="service-card" data-category="lashes">
+          <div class="service-img-wrap">
+            <img src="images/service_volume.jpg" alt="Volume Lashes" class="service-img" />
+            <span class="service-badge" data-i18n="badge_drama">Full Drama</span>
+          </div>
+          <div class="service-body">
+            <div class="service-meta">
+              <span class="service-duration"><i data-lucide="clock"></i> 120 min</span>
+              <span class="service-price">$160</span>
+            </div>
+            <h3 class="service-name" data-i18n="srv_volume_name">Volumen Ruso (Volume Set)</h3>
+            <p class="service-text" data-i18n="srv_volume_desc">
+              Abanicos hechos a mano ultrafinos (3D-6D) sobre cada pestaña natural. Brinda un aspecto lleno, oscuro y dramático sin sobrecargar la pestaña.
+            </p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> <span data-i18n="feat_vol_1">Abanicos ligeros de alta calidad</span></li>
+              <li><i data-lucide="check"></i> <span data-i18n="feat_vol_2">Máxima densidad y oscuridad de línea</span></li>
+            </ul>
+            <div class="service-actions">
+              <button class="btn btn-outline-dark btn-full" onclick="openBookingModal('Volumen Ruso (Volume Set)', 160)">
+                <i data-lucide="calendar"></i>
+                <span data-i18n="btn_book_service">Agendar Servicio</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- BROW 1: Deluxe Brow Lamination -->
+        <div class="service-card featured" data-category="brows" id="brows">
+          <div class="ribbon-popular" data-i18n="ribbon_top_brow">TOP CEJAS</div>
+          <div class="service-img-wrap">
+            <img src="images/service_lami.jpg" alt="Brow Lamination" class="service-img" />
+            <span class="service-badge highlight" data-i18n="badge_allinone">All in One</span>
+          </div>
+          <div class="service-body">
+            <div class="service-meta">
+              <span class="service-duration"><i data-lucide="clock"></i> 60 min</span>
+              <span class="service-price">$95</span>
+            </div>
+            <h3 class="service-name" data-i18n="srv_lam_name">Brow Lamination Deluxe</h3>
+            <p class="service-text" data-i18n="srv_lam_desc">
+              Tratamiento estrella: alisado/laminado + diseño con cera/hilo + tinte híbrido + baño de keratina nutritiva. Cejas más pobladas y peinadas.
+            </p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> <span data-i18n="feat_lam_1">Duración de 6 a 8 semanas</span></li>
+              <li><i data-lucide="check"></i> <span data-i18n="feat_lam_2">Efecto ceja rellena y estilizada</span></li>
+            </ul>
+            <div class="service-actions">
+              <button class="btn btn-primary btn-full" onclick="openBookingModal('Brow Lamination Deluxe', 95)">
+                <i data-lucide="calendar"></i>
+                <span data-i18n="btn_book_service">Agendar Servicio</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- BROW 2: Brow Shaping & Hybrid Tint -->
+        <div class="service-card" data-category="brows">
+          <div class="service-img-wrap">
+            <img src="images/service_shaping.jpg" alt="Brow Design" class="service-img" />
+            <span class="service-badge" data-i18n="badge_express">Definición</span>
+          </div>
+          <div class="service-body">
+            <div class="service-meta">
+              <span class="service-duration"><i data-lucide="clock"></i> 40 min</span>
+              <span class="service-price">$55</span>
+            </div>
+            <h3 class="service-name" data-i18n="srv_design_name">Diseño & Tinte Híbrido</h3>
+            <p class="service-text" data-i18n="srv_design_desc">
+              Visagismo y mapeo facial de cejas con regla de precisión, depilación con cera hipoalergénica y tinte híbrido duradero.
+            </p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> <span data-i18n="feat_des_1">Sombra en piel hasta 10 días</span></li>
+              <li><i data-lucide="check"></i> <span data-i18n="feat_des_2">Tinte en pelo hasta 5 semanas</span></li>
+            </ul>
+            <div class="service-actions">
+              <button class="btn btn-outline-dark btn-full" onclick="openBookingModal('Diseño & Tinte Híbrido', 55)">
+                <i data-lucide="calendar"></i>
+                <span data-i18n="btn_book_service">Agendar Servicio</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- BROW 3: Brow Wax & Clean -->
+        <div class="service-card" data-category="brows">
+          <div class="service-img-wrap">
+            <img src="images/service_shaping.jpg" alt="Brow Waxing" class="service-img" />
+            <span class="service-badge" data-i18n="badge_basic">Esencial</span>
+          </div>
+          <div class="service-body">
+            <div class="service-meta">
+              <span class="service-duration"><i data-lucide="clock"></i> 25 min</span>
+              <span class="service-price">$30</span>
+            </div>
+            <h3 class="service-name" data-i18n="srv_wax_name">Perfilado & Depilación</h3>
+            <p class="service-text" data-i18n="srv_wax_desc">
+              Limpieza minuciosa respetando la forma natural del arco. Aplicación de loción calmante de caléndula y aloe vera.
+            </p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> <span data-i18n="feat_wax_1">Cera suave para pieles sensibles</span></li>
+              <li><i data-lucide="check"></i> <span data-i18n="feat_wax_2">Finalización con gel fijador</span></li>
+            </ul>
+            <div class="service-actions">
+              <button class="btn btn-outline-dark btn-full" onclick="openBookingModal('Perfilado & Depilación', 30)">
+                <i data-lucide="calendar"></i>
+                <span data-i18n="btn_book_service">Agendar Servicio</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- COMBO 1: Full Transformation VIP -->
+        <div class="service-card featured" data-category="combos" id="combos">
+          <div class="ribbon-popular" data-i18n="ribbon_save">AHORRÁ $35</div>
+          <div class="service-img-wrap">
+            <img src="images/hero.jpg" alt="Lash and Brow Combo" class="service-img" />
+            <span class="service-badge highlight" data-i18n="badge_vip">Pack VIP Total</span>
+          </div>
+          <div class="service-body">
+            <div class="service-meta">
+              <span class="service-duration"><i data-lucide="clock"></i> 140 min</span>
+              <span class="service-price"><s class="old-price">$230</s> $195</span>
+            </div>
+            <h3 class="service-name" data-i18n="srv_combo1_name">Look Total: Pestañas + Brow Lamination</h3>
+            <p class="service-text" data-i18n="srv_combo1_desc">
+              El combo más solicitado. Incluye Set Híbrido o Volumen de Pestañas + Tratamiento completo Brow Lamination Deluxe con tinte y perfilado.
+            </p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> <span data-i18n="feat_combo_1">Transformación integral en 1 sola sesión</span></li>
+              <li><i data-lucide="check"></i> <span data-i18n="feat_combo_2">Kit de cuidado Aftercare de regalo</span></li>
+            </ul>
+            <div class="service-actions">
+              <button class="btn btn-primary btn-full" onclick="openBookingModal('Look Total: Pestañas + Brow Lamination', 195)">
+                <i data-lucide="calendar"></i>
+                <span data-i18n="btn_book_service">Agendar Combo</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUCT 1: Aftercare Foam & Brush -->
+        <div class="service-card" data-category="products">
+          <div class="service-img-wrap">
+            <img src="images/service_products.jpg" alt="Lash Shampoo" class="service-img" />
+            <span class="service-badge" data-i18n="badge_care">Cuidado Diario</span>
+          </div>
+          <div class="service-body">
+            <div class="service-meta">
+              <span class="service-duration"><i data-lucide="package"></i> En Estudio / Envíos</span>
+              <span class="service-price">$22</span>
+            </div>
+            <h3 class="service-name" data-i18n="srv_prod1_name">Lash Cleanser Foam + Brush</h3>
+            <p class="service-text" data-i18n="srv_prod1_desc">
+              Shampoo espumoso formulado especialmente para extensiones. Libre de aceites. Prolonga la retención y mantiene los ojos sanos.
+            </p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> <span data-i18n="feat_prod_1">pH neutro testeado oftálmicamente</span></li>
+              <li><i data-lucide="check"></i> <span data-i18n="feat_prod_2">Incluye brocha de limpieza suave</span></li>
+            </ul>
+            <div class="service-actions">
+              <button class="btn btn-outline-dark btn-full" onclick="openBookingModal('Lash Cleanser Foam + Brush (Producto)', 22)">
+                <i data-lucide="shopping-bag"></i>
+                <span data-i18n="btn_buy_product">Consultar / Comprar</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUCT 2: Brow Growth Serum -->
+        <div class="service-card" data-category="products">
+          <div class="service-img-wrap">
+            <img src="images/service_products.jpg" alt="Brow Serum" class="service-img" />
+            <span class="service-badge" data-i18n="badge_growth">Nutrición & Crecimiento</span>
+          </div>
+          <div class="service-body">
+            <div class="service-meta">
+              <span class="service-duration"><i data-lucide="package"></i> 10ml</span>
+              <span class="service-price">$35</span>
+            </div>
+            <h3 class="service-name" data-i18n="srv_prod2_name">Serum Regenerador de Cejas & Pestañas</h3>
+            <p class="service-text" data-i18n="srv_prod2_desc">
+              Péptidos bioactivos, biotina y ácido hialurónico para estimular folículos y fortalecer el pelo natural entre citas.
+            </p>
+            <ul class="service-features">
+              <li><i data-lucide="check"></i> <span data-i18n="feat_prod_3">Resultados visibles a las 4 semanas</span></li>
+              <li><i data-lucide="check"></i> <span data-i18n="feat_prod_4">100% libre de prostaglandinas</span></li>
+            </ul>
+            <div class="service-actions">
+              <button class="btn btn-outline-dark btn-full" onclick="openBookingModal('Serum Regenerador Cejas & Pestañas', 35)">
+                <i data-lucide="shopping-bag"></i>
+                <span data-i18n="btn_buy_product">Consultar / Comprar</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Before & After Visual Slider -->
+  <section class="results-section" id="results">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-tag" data-i18n="results_tag">TRANSFORMACIONES REALES</span>
+        <h2 class="section-title" data-i18n="results_title">Resultados que Hablan por Sí Solos</h2>
+        <p class="section-desc" data-i18n="results_desc">
+          Deslizá la barra central para comparar el antes y después de nuestros tratamientos de pestañas y cejas.
+        </p>
+      </div>
+
+      <div class="comparison-container">
+        <!-- Interactive Image Comparison Component with fixed tags -->
+        <div class="comparison-box" id="comparisonSlider">
+          
+          <!-- Outer non-clipped tags -->
+          <span class="comp-tag tag-after" data-i18n="comp_after">DESPUÉS (Aura Studio)</span>
+          <span class="comp-tag tag-before" data-i18n="comp_before">ANTES (Natural)</span>
+
+          <div class="comp-img comp-before">
+            <img src="images/before_lashes.jpg" alt="Natural Lash/Brow Before" />
+          </div>
+          <div class="comp-img comp-after" id="compAfter">
+            <img src="images/after_lashes.jpg" alt="Styled Lashes & Brow After" />
+          </div>
+          
+          <div class="comp-handle" id="compHandle">
+            <div class="handle-line"></div>
+            <div class="handle-circle">
+              <i data-lucide="move-horizontal"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience & Quality Pillars -->
+  <section class="pillars-section">
+    <div class="container">
+      <div class="pillars-grid">
+        <div class="pillar-card">
+          <div class="pillar-icon"><i data-lucide="shield-check"></i></div>
+          <h3 data-i18n="pillar1_title">Adhesivos Médicos Certificados</h3>
+          <p data-i18n="pillar1_desc">Utilizamos productos premium hipoalergénicos aprobados, sin formaldehído ni irritantes.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-icon"><i data-lucide="eye"></i></div>
+          <h3 data-i18n="pillar2_title">Mapeo Facial a Medida</h3>
+          <p data-i18n="pillar2_desc">No usamos plantillas estándar; analizamos la simetría de tus ojos y cejas para un diseño único.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-icon"><i data-lucide="heart-handshake"></i></div>
+          <h3 data-i18n="pillar3_title">Garantía de Retención</h3>
+          <p data-i18n="pillar3_desc">Si experimentás caída inusual dentro de las primeras 48h, realizamos un retoque sin costo.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-icon"><i data-lucide="sparkle"></i></div>
+          <h3 data-i18n="pillar4_title">Ambiente Relax & Confort</h3>
+          <p data-i18n="pillar4_desc">Camillas ergonómicas, aromaterapia y música relajante para que tu cita sea un verdadero spa.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Real Client Testimonials -->
+  <section class="reviews-section" id="reviews">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-tag" data-i18n="reviews_tag">TESTIMONIOS</span>
+        <h2 class="section-title" data-i18n="reviews_title">Lo que Dicen Nuestras Clientas</h2>
+        <p class="section-desc" data-i18n="reviews_desc">Experiencias reales verificadas en Booksy y Google Reviews.</p>
+      </div>
+
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="review-stars">
+            <i data-lucide="star" class="star-fill"></i>
+            <i data-lucide="star" class="star-fill"></i>
+            <i data-lucide="star" class="star-fill"></i>
+            <i data-lucide="star" class="star-fill"></i>
+            <i data-lucide="star" class="star-fill"></i>
+          </div>
+          <p class="review-text" data-i18n="review1_text">
+            "¡El mejor set híbrido que me he hecho en Miami! Me duraron casi 5 semanas intactas y mis pestañas naturales quedaron súper sanas. El lugar es hermoso y súper limpio."
+          </p>
+          <div class="reviewer-info">
+            <div class="reviewer-avatar">VG</div>
+            <div>
+              <h4 class="reviewer-name">Valeria González</h4>
+              <span class="reviewer-service">Set Híbrido • Booksy Verified</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-stars">
+            <i data-lucide="star" class="star-fill"></i>
+            <i data-lucide="star" class="star-fill"></i>
+            <i data-lucide="star" class="star-fill"></i>
+            <i data-lucide="star" class="star-fill"></i>
+            <i data-lucide="star" class="star-fill"></i>
+          </div>
+          <p class="review-text" data-i18n="review2_text">
+            "Tenía mucho miedo de hacerme Brow Lamination porque mis cejas son rebeldes, pero el resultado fue increíble. Quedaron definidas y súper naturales. 1000% recomendada."
+          </p>
+          <div class="reviewer-info">
+            <div class="reviewer-avatar">MS</div>
+            <div>
+              <h4 class="reviewer-name">Mariana Silva</h4>
+              <span class="reviewer-service">Brow Lamination Deluxe • Booksy Verified</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-stars">
+            <i data-lucide="star" class="star-fill"></i>
+            <i data-lucide="star" class="star-fill"></i>
+            <i data-lucide="star" class="star-fill"></i>
+            <i data-lucide="star" class="star-fill"></i>
+            <i data-lucide="star" class="star-fill"></i>
+          </div>
+          <p class="review-text" data-i18n="review3_text">
+            "La atención es de primera y súper puntual. Poder agendar por WhatsApp o directamente en su agenda online hace todo muy fácil. ¡Ya soy clienta fija!"
+          </p>
+          <div class="reviewer-info">
+            <div class="reviewer-avatar">CP</div>
+            <div>
+              <h4 class="reviewer-name">Camila Paredes</h4>
+              <span class="reviewer-service">Combo Look Total • Google Review</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="faq-section" id="faq">
+    <div class="container faq-container">
+      <div class="section-header text-center">
+        <span class="section-tag" data-i18n="faq_tag">PREGUNTAS FRECUENTES</span>
+        <h2 class="section-title" data-i18n="faq_title">Todo lo que Necesitás Saber</h2>
+      </div>
+
+      <div class="faq-accordion" id="faqAccordion">
+        <div class="faq-item">
+          <button class="faq-question">
+            <span data-i18n="faq1_q">¿Cuánto tiempo duran las extensiones de pestañas?</span>
+            <i data-lucide="chevron-down" class="faq-arrow"></i>
+          </button>
+          <div class="faq-answer">
+            <p data-i18n="faq1_a">Las extensiones duran entre 4 y 6 semanas acompañando el ciclo natural de caída de tu pestaña. Para mantenerlas siempre tupidas y perfectas, recomendamos realizar un retoque (refill) cada 2 a 3 semanas.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span data-i18n="faq2_q">¿Cómo debo prepararme para mi cita?</span>
+            <i data-lucide="chevron-down" class="faq-arrow"></i>
+          </button>
+          <div class="faq-answer">
+            <p data-i18n="faq2_a">Asistí a tu cita con los ojos y cejas completamente limpios, sin rímel, aceites ni maquillaje. Evitá consumir cafeína excesiva antes del servicio para mantener tus ojos relajados.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span data-i18n="faq3_q">¿Qué diferencia hay entre agendar por Booksy o por WhatsApp?</span>
+            <i data-lucide="chevron-down" class="faq-arrow"></i>
+          </button>
+          <div class="faq-answer">
+            <p data-i18n="faq3_a">En Booksy podés ver la agenda en tiempo real y elegir el horario disponible al instante. Si tenés dudas personalizadas o preferís coordinar directamente, nuestro WhatsApp está habilitado con respuesta rápida.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span data-i18n="faq4_q">¿El laminado de cejas daña el pelo natural?</span>
+            <i data-lucide="chevron-down" class="faq-arrow"></i>
+          </button>
+          <div class="faq-answer">
+            <p data-i18n="faq4_a">No, nuestro protocolo incluye un paso de nutrición profunda con Keratina y aceites botánicos que fortalecen la fibra capilar, dejándola suave y dócil.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location & Booking Banner -->
+  <section class="location-section" id="location">
+    <div class="container">
+      <div class="location-card">
+        <div class="loc-content">
+          <span class="section-tag" data-i18n="loc_tag">VISÍTANOS</span>
+          <h2 class="loc-title" data-i18n="loc_title">Tu Cita con la Belleza te Espera</h2>
+          <p class="loc-desc" data-i18n="loc_desc">
+            Atención exclusiva con cita previa para garantizar la privacidad y tranquilidad de tu momento de cuidado personal.
+          </p>
+
+          <div class="loc-details">
+            <div class="loc-detail-item">
+              <i data-lucide="map-pin"></i>
+              <div>
+                <strong>Dirección:</strong>
+                <span>7361 Coral Way, Suite 204, Miami, FL 33155</span>
+              </div>
+            </div>
+            <div class="loc-detail-item">
+              <i data-lucide="clock"></i>
+              <div>
+                <strong>Horarios:</strong>
+                <span>Martes a Sábado: 9:00 AM – 7:00 PM</span>
+              </div>
+            </div>
+            <div class="loc-detail-item">
+              <i data-lucide="phone"></i>
+              <div>
+                <strong>Contacto Directo:</strong>
+                <span>+1 (305) 555-0199</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="loc-btn-group">
+            <button class="btn btn-primary" onclick="openBookingModal('General Booking')">
+              <i data-lucide="calendar"></i>
+              <span data-i18n="btn_book_now">Reservar en Booksy / WhatsApp</span>
+            </button>
+            <a href="https://maps.google.com" target="_blank" rel="noopener" class="btn btn-secondary">
+              <i data-lucide="navigation"></i>
+              <span data-i18n="btn_directions">Cómo Llegar</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="loc-map-visual" style="background-image: url('images/studio_interior.jpg');">
+          <div class="map-placeholder">
+            <i data-lucide="map" class="map-icon"></i>
+            <p>Miami, Florida • Coral Way Studio</p>
+            <span class="badge-pill">Free Parking Available</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="main-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <a href="#" class="logo footer-logo">
+          <span class="logo-title">AURA</span>
+          <span class="logo-sub">LASH & BROW STUDIO</span>
+        </a>
+        <p class="footer-about" data-i18n="footer_about">
+          Estudio boutique especializado en la armonización de la mirada con técnicas avanzadas de extensiones de pestañas y diseño de cejas en Miami, FL.
+        </p>
+        <div class="social-links">
+          <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+          <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><i data-lucide="facebook"></i></a>
+          <a href="https://tiktok.com" target="_blank" rel="noopener" aria-label="TikTok"><i data-lucide="video"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading" data-i18n="footer_links">Enlaces Rápidos</h4>
+        <ul class="footer-nav">
+          <li><a href="#services" data-i18n="nav_services">Servicios & Tarifas</a></li>
+          <li><a href="#lashes" data-i18n="nav_lashes">Extensiones de Pestañas</a></li>
+          <li><a href="#brows" data-i18n="nav_brows">Diseño de Cejas</a></li>
+          <li><a href="#results" data-i18n="nav_gallery">Antes y Después</a></li>
+          <li><a href="#faq" data-i18n="nav_faq">Preguntas Frecuentes</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-heading" data-i18n="footer_booking">Opciones de Reserva</h4>
+        <p class="footer-booking-desc" data-i18n="footer_booking_desc">
+          Elegí la opción más cómoda para vos:
+        </p>
+        <div class="footer-badge-links">
+          <a href="#" onclick="openBookingModal('Reserva Online Booksy')" class="badge-link booksy-badge">
+            <i data-lucide="calendar"></i>
+            <span>Booksy Online 24/7</span>
+          </a>
+          <a href="#" onclick="openBookingModal('Reserva por WhatsApp')" class="badge-link whatsapp-badge">
+            <i data-lucide="message-circle"></i>
+            <span>WhatsApp Directo</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>&copy; 2026 Aura Lash & Brow Studio. All rights reserved.</p>
+        <p class="credit">Designed & Developed with modern standards</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Sticky Action Widget (Right: WhatsApp) -->
+  <div class="floating-contact">
+    <button class="float-btn float-whatsapp" id="floatingWhatsappBtn" onclick="openBookingModal('WhatsApp Quick Contact')" aria-label="Escribir por WhatsApp">
+      <i data-lucide="message-circle"></i>
+      <span class="float-tooltip">¿Dudas? Escribinos</span>
+    </button>
+  </div>
+
+  <!-- Smart Booking Modal (Booksy OR WhatsApp) -->
+  <div class="modal-overlay" id="bookingModal" aria-hidden="true">
+    <div class="modal-card">
+      <button class="modal-close" id="closeModalBtn" aria-label="Cerrar modal">
+        <i data-lucide="x"></i>
+      </button>
+
+      <div class="modal-header">
+        <span class="badge-pill" data-i18n="modal_badge">RESERVA FÁCIL</span>
+        <h3 class="modal-title" data-i18n="modal_title">¿Cómo preferís agendar tu cita?</h3>
+        <p class="modal-subtitle" id="modalServiceTarget">Servicio seleccionado: <strong>Set General</strong></p>
+      </div>
+
+      <div class="modal-options">
+        <!-- Option 1: Booksy Instant Agenda -->
+        <a href="https://booksy.com" target="_blank" rel="noopener" class="booking-option-card booksy-card" id="booksyOptionLink">
+          <div class="opt-icon"><i data-lucide="calendar-check-2"></i></div>
+          <div class="opt-info">
+            <div class="opt-title-row">
+              <h4>Agendar en Booksy</h4>
+              <span class="opt-tag">Recomendado</span>
+            </div>
+            <p>Elegí fecha y hora en tiempo real con confirmación instantánea 24/7.</p>
+          </div>
+          <span class="opt-action">&rarr;</span>
+        </a>
+
+        <!-- Option 2: WhatsApp Personalized Chat -->
+        <a href="#" target="_blank" rel="noopener" class="booking-option-card whatsapp-card" id="whatsappOptionLink">
+          <div class="opt-icon"><i data-lucide="message-circle"></i></div>
+          <div class="opt-info">
+            <div class="opt-title-row">
+              <h4>Coordinar por WhatsApp</h4>
+            </div>
+            <p>Escribinos directamente con tu servicio pre-cargado para coordinar tu turno.</p>
+          </div>
+          <span class="opt-action">&rarr;</span>
+        </a>
+      </div>
+
+      <div class="modal-footer">
+        <p class="modal-help-text">
+          📍 Coral Way, Miami FL • Depósito reembolsable con 24h de anticipación.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main JavaScript File -->
+  <script src="js/main.js"></script>
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+  </script>
+</body>
+</html>

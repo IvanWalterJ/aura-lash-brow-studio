@@ -1,0 +1,11 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Testing / System
+.system_generated/
+*.log
+WhatsApp*
+
+# Skills and old shopify files (optional to ignore or keep clean)
